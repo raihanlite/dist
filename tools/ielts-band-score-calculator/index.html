@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="/assets/style.css?v=19" />
+<link rel="stylesheet" href="/assets/style.css?v=20" />
 <link rel="icon" type="image/png" href="/assets/favicon-96x96.png" sizes="96x96" />
 <link rel="shortcut icon" href="/assets/favicon.ico" />
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
@@ -56,19 +56,29 @@
 <div id="ielts-tool">
 <p class="tool-section"><strong>Module</strong></p>
 <div id="ielts-module" class="sk-segmented"><button type="button" data-module="academic" aria-pressed="true">Academic</button> <button type="button" data-module="general" aria-pressed="false">General Training</button></div>
-<p class="tool-section"><strong>Listening &amp; Reading</strong></p>
-<p>Enter your raw score out of 40 - the band is converted automatically.</p>
-<label for="ielts-listening">Listening raw score (0-40)</label>
-<div class="sk-inline"><input type="number" id="ielts-listening" min="0" max="40" placeholder="0-40">
-<p id="ielts-listening-band" class="sk-band">Band: -</p></div>
-<label for="ielts-reading">Reading raw score (0-40)</label>
-<div class="sk-inline"><input type="number" id="ielts-reading" min="0" max="40" placeholder="0-40">
-<p id="ielts-reading-band" class="sk-band">Band: -</p></div>
-<p class="tool-section"><strong>Writing &amp; Speaking</strong></p>
-<label for="ielts-writing">Writing band</label>
-<select id="ielts-writing"></select>
-<label for="ielts-speaking">Speaking band</label>
-<select id="ielts-speaking"></select>
+<p class="tool-section"><strong>Listening &amp; Reading</strong> <span class="sk-count">2</span></p>
+<div class="sk-card">
+<div class="sk-row">
+<div class="sk-subject-box"><span class="sk-subject-name">Listening</span><span class="sk-code">Raw score out of 40</span></div>
+<div class="sk-inputs"><input type="number" id="ielts-listening" min="0" max="40" placeholder="0-40" aria-label="Listening raw score"><p id="ielts-listening-band" class="sk-band">Band: -</p></div>
+</div>
+<div class="sk-row">
+<div class="sk-subject-box"><span class="sk-subject-name">Reading</span><span class="sk-code">Raw score out of 40</span></div>
+<div class="sk-inputs"><input type="number" id="ielts-reading" min="0" max="40" placeholder="0-40" aria-label="Reading raw score"><p id="ielts-reading-band" class="sk-band">Band: -</p></div>
+</div>
+</div>
+<p class="tool-section"><strong>Writing &amp; Speaking</strong> <span class="sk-count">2</span></p>
+<div class="sk-card">
+<div class="sk-row">
+<div class="sk-subject-box"><span class="sk-subject-name">Writing</span><span class="sk-code">Examiner band, 0.5 to 9.0</span></div>
+<div class="sk-inputs"><select id="ielts-writing" aria-label="Writing band"></select></div>
+</div>
+<div class="sk-row">
+<div class="sk-subject-box"><span class="sk-subject-name">Speaking</span><span class="sk-code">Examiner band, 0.5 to 9.0</span></div>
+<div class="sk-inputs"><select id="ielts-speaking" aria-label="Speaking band"></select></div>
+</div>
+</div>
+<p class="sk-actions"><button type="button" id="ielts-calc">Calculate band</button> <button type="button" id="ielts-reset" class="sk-secondary">Reset</button></p>
 <div id="ielts-result" class="result" aria-live="polite"></div>
 </div>
 <p>Calculate your overall IELTS band for Academic and General Training. Convert raw Listening and Reading scores to band scores. Bands are estimates: the exact conversion shifts slightly between test versions, and only your official Test Report Form is authoritative. Not sure which test to take? <a href="/admissions/ielts-vs-toefl/">Compare IELTS and TOEFL</a> first.</p>
@@ -79,7 +89,8 @@ Calc.ieltsTool({
   rootId: 'ielts-tool', listeningId: 'ielts-listening',
   readingId: 'ielts-reading', listeningBandId: 'ielts-listening-band',
   readingBandId: 'ielts-reading-band', writingId: 'ielts-writing',
-  speakingId: 'ielts-speaking', resultId: 'ielts-result'
+  speakingId: 'ielts-speaking', resultId: 'ielts-result',
+  calcId: 'ielts-calc', resetId: 'ielts-reset'
 });
 </script>
 <h2>How to use the IELTS score calculator</h2>
@@ -88,7 +99,7 @@ Calc.ieltsTool({
 <li>Choose Academic or General Training at the top. The Listening table is the same for both, but Reading uses a different table.</li>
 <li>Enter your Listening raw score (0-40) and your Reading raw score (0-40). The band for each appears at once.</li>
 <li>Pick your Writing band and your Speaking band from the dropdowns.</li>
-<li>Your overall band appears below the calculator, rounded by the official IELTS rule.</li>
+<li>Press Calculate band. Your overall band appears below the calculator, rounded by the official IELTS rule.</li>
 </ol>
 <h2>How IELTS marking works</h2>
 <p>Listening and Reading are scored from your answers. Writing and Speaking are scored by an examiner. Here is how each module is marked.</p>

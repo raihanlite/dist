@@ -246,8 +246,9 @@ p.tool-section { margin: 24px 0 8px; font-size: 18px; }
   .sk-topbar .sk-mode { flex: 0 0 220px; }
 }
 /* Input-method toggle: one segmented control, same pattern as the IELTS
-   module toggle, with two equal halves. Scoped to .sk-mode so the IELTS
-   module toggle keeps its compact inline-flex form. */
+   module toggle, with two equal halves. Scoped to .sk-mode; the IELTS
+   module toggle gets its own full-width form from the #ielts-tool rules
+   below. */
 .sk-mode { margin: 0; }
 .sk-mode .sk-segmented { display: flex; }
 .sk-mode .sk-segmented button { flex: 1 1 0; }
@@ -296,6 +297,21 @@ p.tool-section { margin: 24px 0 8px; font-size: 18px; }
   display: inline-block; font-weight: 600; color: var(--accent-ink);
   background: var(--accent-soft); border-radius: 6px; padding: 6px 12px; margin: 0;
 }
+/* IELTS calculator redesign (Dec 2026): same clean card rows as the GPA
+   tools, a full-width module pill, and a band meter in the result so the
+   overall band feels like a result, not a line of text. Scoped to
+   #ielts-tool / #ielts-result so the GPA tools keep their own layout. */
+#ielts-tool .sk-segmented { display: flex; }
+#ielts-tool .sk-segmented button { flex: 1 1 0; padding: 12px 8px; }
+#ielts-tool .sk-inputs .sk-band { flex: 0 0 auto; }
+#ielts-result { text-align: center; }
+#ielts-result .sk-result-value { font-size: 56px; }
+#ielts-result .sk-msg { text-align: center; }
+.sk-meter { height: 10px; background: #e9e2d4; border-radius: 999px; overflow: hidden; margin: 16px auto 4px; max-width: 420px; }
+.sk-meter-fill { height: 100%; background: var(--accent); border-radius: 999px; transition: width .3s ease; }
+.sk-meter-scale { display: flex; justify-content: space-between; max-width: 420px; margin: 2px auto 0; font-size: 12px; color: var(--muted); }
+.sk-flash { box-shadow: 0 0 0 3px rgba(14, 90, 70, .25); }
+.sk-actions button:active { transform: translateY(1px); }
 /* Cost estimator: money fields in a 2-column grid, each with a currency
    addon so the currency is visible while typing. */
 .sk-grid { display: grid; grid-template-columns: 1fr; gap: 0 16px; }

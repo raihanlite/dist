@@ -720,23 +720,49 @@
       var speaking = parseFloat(speakingEl.value) || 0;
 
       if (!listeningSet || !readingSet || writing === 0 || speaking === 0) {
-        showHint(resultEl, 'Set all four modules — Listening, Reading, Writing and Speaking — to see your overall band.');
+        showHint(resultEl, 'Set all four modules, Listening, Reading, Writing and Speaking, to see your overall band.');
         return;
       }
 
       var overall = ieltsOverall(listening, reading, writing, speaking);
-      var note = overall >= 8 ? 'Expert / Very Good user — outstanding.'
-        : overall >= 7 ? 'Good user — competitive for top universities.'
-        : overall >= 6 ? 'Competent user — meets most undergraduate requirements.'
-        : 'Modest user — more practice needed.';
+      var note = overall >= 8 ? 'Expert / Very Good user, outstanding.'
+        : overall >= 7 ? 'Good user, competitive for top universities.'
+        : overall >= 6 ? 'Competent user, meets most undergraduate requirements.'
+        : 'Modest user, more practice needed.';
 
       showResult(resultEl, [
         '<p class="sk-result-label">Overall band score</p>',
         '<p class="sk-result-value">' + overall.toFixed(1) + '</p>',
+        '<div class="sk-meter"><div class="sk-meter-fill" style="width:' + (overall / 9 * 100).toFixed(1) + '%"></div></div>',
+        '<p class="sk-meter-scale"><span>0</span><span>9</span></p>',
         '<p class="sk-result-note">' + note + '</p>',
-        '<p class="sk-result-note">L ' + listening.toFixed(1) + ' — R ' + reading.toFixed(1) +
-          ' — W ' + writing.toFixed(1) + ' — S ' + speaking.toFixed(1) + '</p>'
+        '<p class="sk-result-note">L ' + listening.toFixed(1) + ' · R ' + reading.toFixed(1) +
+          ' · W ' + writing.toFixed(1) + ' · S ' + speaking.toFixed(1) + '</p>'
       ]);
+    }
+
+    var calcBtn = cfg.calcId ? $(cfg.calcId) : null;
+    var resetBtn = cfg.resetId ? $(cfg.resetId) : null;
+    if (calcBtn) {
+      calcBtn.addEventListener('click', function () {
+        update();
+        if (resultEl.scrollIntoView) resultEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        resultEl.classList.add('sk-flash');
+        setTimeout(function () { resultEl.classList.remove('sk-flash'); }, 600);
+      });
+    }
+    if (resetBtn) {
+      resetBtn.addEventListener('click', function () {
+        listeningEl.value = '';
+        readingEl.value = '';
+        writingEl.value = '0';
+        speakingEl.value = '0';
+        module = 'academic';
+        root.querySelectorAll('[data-module]').forEach(function (other) {
+          other.setAttribute('aria-pressed', String(other.getAttribute('data-module') === 'academic'));
+        });
+        update();
+      });
     }
 
     root.querySelectorAll('[data-module]').forEach(function (button) {
