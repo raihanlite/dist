@@ -694,89 +694,88 @@
   function ieltsTool(cfg) {
     var root = $(cfg.rootId);
     if (!root) return;
-    var module = 'academic';
-    var listeningEl = $(cfg.listeningId);
-    var readingEl = $(cfg.readingId);
-    var listeningBandEl = $(cfg.listeningBandId);
-    var readingBandEl = $(cfg.readingBandId);
-    var writingEl = $(cfg.writingId);
-    var speakingEl = $(cfg.speakingId);
-    var resultEl = $(cfg.resultId);
 
     var bandOptions = ['<option value="0">Not set</option>'];
     for (var b = 0.5; b <= 9; b += 0.5) bandOptions.push('<option value="' + b + '">' + b.toFixed(1) + '</option>');
-    writingEl.innerHTML = bandOptions.join('');
-    speakingEl.innerHTML = bandOptions.join('');
+    [cfg.ovListening, cfg.ovReading, cfg.ovWriting, cfg.ovSpeaking].forEach(function (id) {
+      var el = $(id);
+      if (el) el.innerHTML = bandOptions.join('');
+    });
 
-    function update() {
-      var listeningSet = listeningEl.value !== '';
-      var readingSet = readingEl.value !== '';
-      var listening = listeningSet ? ieltsRawToBand(parseInt(listeningEl.value, 10), 'listening', module) : null;
-      var reading = readingSet ? ieltsRawToBand(parseInt(readingEl.value, 10), 'reading', module) : null;
-      listeningBandEl.textContent = 'Band: ' + (listeningSet ? listening.toFixed(1) : '-');
-      readingBandEl.textContent = 'Band: ' + (readingSet ? reading.toFixed(1) : '-');
+    function flash(el) {
+      if (el.scrollIntoView) el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      el.classList.add('sk-flash');
+      setTimeout(function () { el.classList.remove('sk-flash'); }, 600);
+    }
 
-      var writing = parseFloat(writingEl.value) || 0;
-      var speaking = parseFloat(speakingEl.value) || 0;
+    // One raw-score box (Listening, General Reading, Academic Reading):
+    // nothing shows until its Calculate button is pressed.
+    function rawBox(inputId, calcId, resetId, resultId, section, module, label) {
+      var inputEl = $(inputId);
+      var resultEl = $(resultId);
+      if (!inputEl || !resultEl) return;
+      $(calcId).addEventListener('click', function () {
+        var raw = parseInt(inputEl.value, 10);
+        if (inputEl.value === '' || isNaN(raw)) {
+          showHint(resultEl, 'Enter your raw score first, from 0 to 40.');
+          return;
+        }
+        if (raw < 0 || raw > 40) {
+          showHint(resultEl, 'Enter a score from 0 to 40.');
+          return;
+        }
+        var band = ieltsRawToBand(raw, section, module);
+        showResult(resultEl, [
+          '<p class="sk-result-label">' + label + ' band</p>',
+          '<p class="sk-result-value">' + band.toFixed(1) + '</p>'
+        ]);
+        flash(resultEl);
+      });
+      $(resetId).addEventListener('click', function () {
+        inputEl.value = '';
+        resultEl.innerHTML = '';
+      });
+    }
 
-      if (!listeningSet || !readingSet || writing === 0 || speaking === 0) {
-        showHint(resultEl, 'Set all four modules, Listening, Reading, Writing and Speaking, to see your overall band.');
+    rawBox(cfg.listeningId, cfg.listeningCalcId, cfg.listeningResetId, cfg.listeningResultId, 'listening', 'academic', 'Listening');
+    rawBox(cfg.gtReadingId, cfg.gtReadingCalcId, cfg.gtReadingResetId, cfg.gtReadingResultId, 'reading', 'general', 'General Reading');
+    rawBox(cfg.acadReadingId, cfg.acadReadingCalcId, cfg.acadReadingResetId, cfg.acadReadingResultId, 'reading', 'academic', 'Academic Reading');
+
+    // Overall band: four dropdowns, result only on Calculate.
+    var ovListeningEl = $(cfg.ovListening);
+    var ovReadingEl = $(cfg.ovReading);
+    var ovWritingEl = $(cfg.ovWriting);
+    var ovSpeakingEl = $(cfg.ovSpeaking);
+    var overallResultEl = $(cfg.resultId);
+    $(cfg.calcId).addEventListener('click', function () {
+      var l = parseFloat(ovListeningEl.value) || 0;
+      var r = parseFloat(ovReadingEl.value) || 0;
+      var w = parseFloat(ovWritingEl.value) || 0;
+      var s = parseFloat(ovSpeakingEl.value) || 0;
+      if (!l || !r || !w || !s) {
+        showHint(overallResultEl, 'Set all four bands, Listening, Reading, Writing and Speaking, to see your overall band.');
         return;
       }
-
-      var overall = ieltsOverall(listening, reading, writing, speaking);
+      var overall = ieltsOverall(l, r, w, s);
       var note = overall >= 8 ? 'Expert / Very Good user, outstanding.'
         : overall >= 7 ? 'Good user, competitive for top universities.'
         : overall >= 6 ? 'Competent user, meets most undergraduate requirements.'
         : 'Modest user, more practice needed.';
-
-      showResult(resultEl, [
+      showResult(overallResultEl, [
         '<p class="sk-result-label">Overall band score</p>',
         '<p class="sk-result-value">' + overall.toFixed(1) + '</p>',
         '<div class="sk-meter"><div class="sk-meter-fill" style="width:' + (overall / 9 * 100).toFixed(1) + '%"></div></div>',
         '<p class="sk-meter-scale"><span>0</span><span>9</span></p>',
         '<p class="sk-result-note">' + note + '</p>',
-        '<p class="sk-result-note">L ' + listening.toFixed(1) + ' · R ' + reading.toFixed(1) +
-          ' · W ' + writing.toFixed(1) + ' · S ' + speaking.toFixed(1) + '</p>'
+        '<p class="sk-result-note">L ' + l.toFixed(1) + ' · R ' + r.toFixed(1) +
+          ' · W ' + w.toFixed(1) + ' · S ' + s.toFixed(1) + '</p>'
       ]);
-    }
-
-    var calcBtn = cfg.calcId ? $(cfg.calcId) : null;
-    var resetBtn = cfg.resetId ? $(cfg.resetId) : null;
-    if (calcBtn) {
-      calcBtn.addEventListener('click', function () {
-        update();
-        if (resultEl.scrollIntoView) resultEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-        resultEl.classList.add('sk-flash');
-        setTimeout(function () { resultEl.classList.remove('sk-flash'); }, 600);
-      });
-    }
-    if (resetBtn) {
-      resetBtn.addEventListener('click', function () {
-        listeningEl.value = '';
-        readingEl.value = '';
-        writingEl.value = '0';
-        speakingEl.value = '0';
-        module = 'academic';
-        root.querySelectorAll('[data-module]').forEach(function (other) {
-          other.setAttribute('aria-pressed', String(other.getAttribute('data-module') === 'academic'));
-        });
-        update();
-      });
-    }
-
-    root.querySelectorAll('[data-module]').forEach(function (button) {
-      button.addEventListener('click', function () {
-        module = button.getAttribute('data-module');
-        root.querySelectorAll('[data-module]').forEach(function (other) {
-          other.setAttribute('aria-pressed', String(other === button));
-        });
-        update();
-      });
+      flash(overallResultEl);
     });
-
-    [listeningEl, readingEl].forEach(function (el) { el.addEventListener('input', update); });
-    [writingEl, speakingEl].forEach(function (el) { el.addEventListener('change', update); });
+    $(cfg.resetId).addEventListener('click', function () {
+      [ovListeningEl, ovReadingEl, ovWritingEl, ovSpeakingEl].forEach(function (el) { el.value = '0'; });
+      overallResultEl.innerHTML = '';
+    });
   }
 
   window.Calc = {

@@ -278,7 +278,8 @@ p.tool-section { margin: 24px 0 8px; font-size: 18px; }
 .sk-subject { font-weight: 600; }
 .sk-remove { background: none; color: var(--danger); padding: 4px 8px; margin: 0; font-size: 18px; min-width: 32px; min-height: 32px; line-height: 1; }
 .sk-remove:hover { background: #fdecea; }
-/* IELTS module toggle: one segmented control, not two primary buttons. */
+/* Segmented control (GPA Grade/Marks toggle): one joined pill, the
+   pressed segment filled in the site's teal. */
 .sk-segmented { display: inline-flex; }
 .sk-segmented button { margin-top: 0; border-radius: 0; }
 .sk-segmented button + button { margin-left: -1px; }
@@ -289,21 +290,25 @@ p.tool-section { margin: 24px 0 8px; font-size: 18px; }
   background: var(--surface); color: var(--ink); border: 1px solid var(--line);
 }
 .sk-segmented button[aria-pressed="false"]:hover { background: #f1ece2; }
-/* IELTS band readout: a chip beside the raw-score input, not a paragraph
-   underneath it. */
-.sk-inline { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
-.sk-inline input[type="number"] { flex: 1 1 140px; max-width: 280px; }
-.sk-band {
-  display: inline-block; font-weight: 600; color: var(--accent-ink);
-  background: var(--accent-soft); border-radius: 6px; padding: 6px 12px; margin: 0;
+/* IELTS calculators (Dec 2026): four mini calculators in a grid, two
+   columns on desktop, stacked on phones. Each box has its own Calculate
+   and Reset; results appear only when Calculate is pressed. The overall
+   box keeps the band meter result. */
+.ielts-grid { display: grid; gap: 20px; }
+.ielts-col { display: flex; flex-direction: column; gap: 20px; }
+@media (min-width: 900px) { .ielts-grid { grid-template-columns: 1fr 1fr; align-items: start; } }
+.sk-mini-calc { border: 1px solid var(--line); border-radius: 12px; background: var(--surface); padding: 18px; }
+.sk-mini-title { text-align: center; font-size: 15px; font-weight: 700; letter-spacing: .03em; text-transform: uppercase; margin: 0 0 4px; }
+.sk-mini-calc label { display: block; font-weight: 600; margin: 14px 0 6px; }
+.sk-mini-calc .sk-mini-title + label { margin-top: 0; }
+.sk-mini-calc .result { margin: 18px 0 2px; }
+.sk-of40 { display: flex; }
+.sk-of40 input[type="number"] { flex: 1; min-width: 0; border-radius: 6px 0 0 6px; }
+.sk-suffix {
+  display: flex; align-items: center; padding: 0 12px; white-space: nowrap;
+  background: #f1ece2; border: 1px solid #d8d0c0; border-left: none;
+  border-radius: 0 6px 6px 0; font-weight: 600; color: var(--muted);
 }
-/* IELTS calculator redesign (Dec 2026): same clean card rows as the GPA
-   tools, a full-width module pill, and a band meter in the result so the
-   overall band feels like a result, not a line of text. Scoped to
-   #ielts-tool / #ielts-result so the GPA tools keep their own layout. */
-#ielts-tool .sk-segmented { display: flex; }
-#ielts-tool .sk-segmented button { flex: 1 1 0; padding: 12px 8px; }
-#ielts-tool .sk-inputs .sk-band { flex: 0 0 auto; }
 #ielts-result { text-align: center; }
 #ielts-result .sk-result-value { font-size: 56px; }
 #ielts-result .sk-msg { text-align: center; }
