@@ -328,6 +328,12 @@ p.tool-section { margin: 24px 0 8px; font-size: 18px; }
   background: #f1ece2; border: 1px solid #d8d0c0; border-right: none;
   border-radius: 6px 0 0 6px; font-weight: 600; color: var(--muted);
 }
+/* Cost estimator: year-by-year breakdown inside the result. Numbers sit
+   right, the total row is bold, the table stays inside the result card. */
+.sk-year-table { width: 100%; border-collapse: collapse; margin: 14px 0 4px; font-size: 15px; }
+.sk-year-table th, .sk-year-table td { padding: 6px 0; border-bottom: 1px solid var(--line); text-align: right; }
+.sk-year-table th:first-child, .sk-year-table td:first-child { text-align: left; }
+.sk-year-table tr:last-child td { border-bottom: none; font-weight: 700; }
 
 /* Footer — three columns: guides, tools, about/legal */
 .site-footer {
