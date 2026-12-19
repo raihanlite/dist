@@ -1075,3 +1075,181 @@ body[data-section="home"] main.wrap { padding-top: 0; }
 @media (prefers-reduced-motion: reduce) {
   .home-carousel-track { scroll-behavior: auto; }
 }
+
+/* Premium UI pass (19 Dec 2026, Md: images on every card, country
+   flags, stronger premium feel). Presentation layer only: related
+   guides, section hubs, the guides index, homepage tools and the
+   /tools/ listing all use the same image-card language as the
+   homepage carousels and Latest guides. */
+
+/* Flag badge overlaid on country card thumbnails */
+.post-list li, .related li, .tool-card { position: relative; overflow: hidden; }
+.flag-badge {
+  position: absolute; top: 14px; left: 14px; z-index: 2;
+  width: 44px; height: 30px; object-fit: cover;
+  border: 2px solid #ffffff; border-radius: 6px;
+  box-shadow: 0 4px 14px rgba(16, 39, 71, .35);
+  pointer-events: none;
+}
+.home-carousel-track .flag-badge { width: 40px; height: 27px; top: 12px; left: 12px; }
+
+/* Card hover: gentle lift already, now a slow thumbnail zoom too */
+.card-thumb { transition: transform .6s cubic-bezier(.2, .6, .2, 1); }
+.post-list li:hover .card-thumb,
+.related li:hover .card-thumb,
+.tool-card:hover .card-thumb,
+.home-carousel-track li.section-card:hover .card-thumb { transform: scale(1.05); }
+.post-list a:hover .card-title,
+.tool-card a:hover .card-title { color: var(--crimson); }
+.card-title { transition: color .18s ease; }
+
+/* Related guides: image cards in the article column */
+.related li a {
+  display: flex; flex-direction: column; height: 100%;
+  padding: 0 20px 18px;
+}
+.related .card-thumb {
+  width: calc(100% + 40px); margin: 0 -20px 14px; flex: none;
+}
+.related .card-meta {
+  margin-top: 7px; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 12px; font-weight: 700; letter-spacing: .07em;
+  text-transform: uppercase; color: var(--crimson);
+}
+
+/* Tools cards: homepage grid and the /tools/ card listing */
+.tools-list {
+  display: grid; gap: 16px; list-style: none; padding: 0; margin: 0 0 22px;
+  align-items: stretch;
+}
+body[data-section="home"] main > ul.tools-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+body[data-section="tools"] .tools-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.tool-card {
+  display: flex; flex-direction: column; height: 100%;
+  margin: 0; padding: 20px 22px;
+  background: var(--surface); border: 1px solid var(--line);
+  border-radius: var(--radius); box-shadow: var(--shadow-soft);
+  transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+}
+.tool-card:hover {
+  transform: translateY(-3px); border-color: var(--accent-line);
+  box-shadow: var(--shadow-lift);
+}
+.tool-card a {
+  display: block; margin: 0; text-decoration: none;
+  font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  font-size: 23px; font-weight: 700; line-height: 1.25; color: var(--ink);
+}
+.tool-card .card-thumb {
+  width: calc(100% + 44px); margin: -20px -22px 16px;
+}
+.tool-card p { margin: 8px 0 0; font-size: 15px; line-height: 1.6; color: var(--muted); }
+
+/* Homepage facts strip: real build counts under the hero */
+body[data-section="home"] main > ul.home-facts {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0; list-style: none; padding: 30px 0 26px; margin: 0;
+  border-bottom: 1px solid var(--line);
+}
+body[data-section="home"] main > ul.home-facts li {
+  margin: 0; padding: 2px 24px; background: none; border: none;
+  border-left: 1px solid var(--line); border-radius: 0; box-shadow: none;
+}
+body[data-section="home"] main > ul.home-facts li:first-child {
+  border-left: none; padding-left: 2px;
+}
+body[data-section="home"] main > ul.home-facts li:hover {
+  transform: none; box-shadow: none; border-color: var(--line);
+}
+.fact-num {
+  display: block;
+  font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  font-size: 42px; font-weight: 700; line-height: 1.05; color: var(--navy);
+}
+.fact-num::after {
+  content: ""; display: block; width: 30px; height: 3px;
+  margin-top: 8px; border-radius: 999px; background: var(--crimson);
+}
+.fact-label {
+  display: block; margin-top: 9px;
+  font-size: 12px; font-weight: 700; letter-spacing: .08em;
+  text-transform: uppercase; color: var(--muted);
+}
+
+/* Homepage section rhythm: white Latest guides, tinted Free tools */
+.home-block-more { margin-top: 4px; font-weight: 700; }
+.home-block-tint {
+  position: relative; left: 50%; transform: translateX(-50%);
+  width: 100vw; margin-top: 52px; padding: 6px 0 58px;
+  background: var(--tint); border-top: 1px solid var(--line);
+}
+.home-block-inner { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+body[data-section="home"] main.wrap { padding-bottom: 0; }
+body[data-section="home"] .site-footer { margin-top: 0; }
+
+/* Hub and tools listing intros */
+main.wrap:has(> .post-list) > p,
+main.wrap:has(> .tools-list) > p {
+  max-width: 720px; font-size: 19px; line-height: 1.65; color: var(--muted);
+}
+
+/* Article body links: visible underline, crimson on hover */
+article p a, article li a {
+  text-decoration: underline;
+  text-decoration-color: var(--accent-line);
+  text-underline-offset: 3px; text-decoration-thickness: 1px;
+}
+article p a:hover, article li a:hover { text-decoration-color: var(--crimson); }
+.related li a, .card-grid a { text-decoration: none; }
+
+/* Quiet branded scrollbar */
+html { scrollbar-color: #b9c9dc #f4f7fb; }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: #f4f7fb; }
+::-webkit-scrollbar-thumb {
+  background: #b9c9dc; border-radius: 999px; border: 2px solid #f4f7fb;
+}
+::-webkit-scrollbar-thumb:hover { background: var(--navy); }
+.home-carousel-track::-webkit-scrollbar { display: none; }
+
+@media (max-width: 900px) {
+  body[data-section="home"] main > ul.tools-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .flag-badge { width: 38px; height: 26px; top: 11px; left: 11px; }
+  .home-carousel-track .flag-badge { width: 36px; height: 24px; top: 10px; left: 10px; }
+  body[data-section="home"] main > ul.tools-list,
+  body[data-section="tools"] .tools-list { grid-template-columns: 1fr; }
+  .tool-card { padding: 18px 20px; }
+  .tool-card .card-thumb { width: calc(100% + 40px); margin: -18px -20px 14px; }
+  body[data-section="home"] main > ul.home-facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px 0; padding: 26px 0 22px;
+  }
+  body[data-section="home"] main > ul.home-facts li { padding: 0 18px; }
+  body[data-section="home"] main > ul.home-facts li:nth-child(odd) {
+    border-left: none; padding-left: 2px;
+  }
+  .fact-num { font-size: 36px; }
+  .home-block-tint { margin-top: 42px; padding-bottom: 46px; }
+  .related li a { padding: 0 18px 16px; }
+  .related .card-thumb { width: calc(100% + 36px); margin: 0 -18px 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .card-thumb { transition: none; }
+  .post-list li:hover .card-thumb, .related li:hover .card-thumb,
+  .tool-card:hover .card-thumb,
+  .home-carousel-track li.section-card:hover .card-thumb { transform: none; }
+}
+
+/* Fixes from visual check: flag badges need the carousel card as their
+   positioning context, and the homepage tools grid now lives inside
+   .home-block-inner rather than as a direct child of main. */
+.home-carousel-track li.section-card { position: relative; }
+body[data-section="home"] .tools-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 900px) {
+  body[data-section="home"] .tools-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  body[data-section="home"] .tools-list { grid-template-columns: 1fr; }
+}
